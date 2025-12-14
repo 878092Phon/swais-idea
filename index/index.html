@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWAIS IDEA - 會計師的英語與稅務筆記</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover {
+            color: #1e293b;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Layout with Sidebar */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 3rem;
+            padding: 3rem 0;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Content Area */
+        .content-area {
+            min-width: 0;
+        }
+
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .post-item {
+            background: #ffffff;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .post-item:last-child {
+            border-bottom: none;
+        }
+
+        .post-category {
+            display: inline-block;
+            background: #f8fafc;
+            color: #475569;
+            padding: 0.35rem 0.85rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+        }
+
+        .post-item h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .post-item h2 a {
+            color: #0f172a;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .post-item h2 a:hover {
+            color: #475569;
+        }
+
+        .post-meta {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .post-excerpt {
+            color: #475569;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .story-highlight {
+            background: rgba(15, 23, 42, 0.03);
+            border-left: 4px solid #475569;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #334155;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #334155;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: gap 0.2s;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 2px;
+        }
+
+        .read-more:hover {
+            gap: 0.75rem;
+            border-bottom-color: #64748b;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        /* Recent Posts in Sidebar */
+        .recent-post-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .recent-post-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .recent-post-item:first-child {
+            padding-top: 0;
+        }
+
+        .recent-post-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .recent-post-title a {
+            color: #1e293b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .recent-post-title a:hover {
+            color: #475569;
+        }
+
+        .recent-post-excerpt {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .recent-post-date {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* Categories in Sidebar */
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-item a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #334155;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .category-item a:hover {
+            color: #1e293b;
+        }
+
+        .category-item a:hover svg {
+            stroke: #1e293b;
+        }
+
+        .category-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .category-with-icon svg {
+            flex-shrink: 0;
+            stroke: #64748b;
+            transition: stroke 0.2s;
+        }
+
+        .category-count {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #64748b;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            color: #475569;
+            margin-top: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+            
+            .post-item h2 {
+                font-size: 1.5rem;
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">SWAIS IDEA</a>
+                <ul class="nav-menu">
+                    <li><a href="#home">首頁</a></li>
+                    <li><a href="#english">英語學習</a></li>
+                    <li><a href="#tax">稅務知識</a></li>
+                    <li><a href="#startup">創業問答</a></li>
+                    <li><a href="#about">關於我</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>會計師的英語與稅務筆記</h1>
+            <p>用故事說稅務，用生活學英語。一位會計師的知識分享與創業觀察</p>
+        </div>
+    </section>
+
+    <!-- Main Layout with Sidebar -->
+    <div class="container">
+        <div class="main-layout">
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="post-list">
+                    
+                    <!-- Post 1 -->
+                    <article class="post-item">
+                        <span class="post-category">英語學習</span>
+                        <h2><a href="#">The Coffee Meeting：從一杯咖啡學會商業英語的藝術</a></h2>
+                        <div class="post-meta">
+                            <time>📅 2024-12-10</time>
+                            <span>☕ 6 分鐘閱讀</span>
+                        </div>
+                        <div class="story-highlight">
+                            「我記得第一次用英文開會時，客戶問我 'What's your take on this?'，我愣了三秒，心想：他要我『拿』什麼？」
+                        </div>
+                        <div class="post-excerpt">
+                            <p>Amy 是一位剛考上會計師的年輕人，第一次接待外國客戶時緊張得手心冒汗。她準備了完美的簡報，卻在開場的閒聊中卡關了。當客戶隨口問 "How's business?" 時，她認真地開始分析公司財報...</p>
+                            <p>這個故事聽起來好笑，卻是許多專業人士的真實寫照。商業英語不只是單字和文法，更是一種「情境理解力」。</p>
+                        </div>
+                        <a href="#" class="read-more">閱讀完整故事 →</a>
+                    </article>
+
+                    <!-- Post 2 -->
+                    <article class="post-item">
+                        <span class="post-category">英語學習</span>
+                        <h2><a href="#">小美的單字本：台灣人背單字的五個迷思與突破之道</a></h2>
+                        <div class="post-meta">
+                            <time>📅 2024-12-09</time>
+                            <span>📚 9 分鐘閱讀</span>
+                        </div>
+                        <div class="story-highlight">
+                            「小美從國中開始，單字本已經寫了二十幾本。但每次要用英文時，腦袋還是一片空白。她問我：『為什麼背了那麼多，卻都記不住？』」
+                        </div>
+                        <div class="post-excerpt">
+                            <p>小美是典型的台灣學生，從小被教導「背單字就是抄寫十遍、默背中文意思」。她的單字本密密麻麻，每個字都工整地抄寫了五遍，還標註了音標和例句。但當外國客戶問她 "What's your methodology?"，她腦中閃過的只有「方法論」三個字，卻說不出口。</p>
+                            <p>這不是小美的問題，而是台灣（和許多亞洲國家）英語教育普遍存在的盲點。我們花了大量時間在「認識」單字，卻沒有學會「使用」單字。</p>
+                        </div>
+                        <a href="vocabulary-method.html" class="read-more">了解更有效的學習方法 →</a>
+                    </article>
+
+                    <!-- Post 3: New Article -->
+                    <article class="post-item">
+                        <span class="post-category">稅務知識</span>
+                        <h2><a href="#">Michael 的出口悲劇：200萬佣金被剔除的血淚教訓</a></h2>
+                        <div class="post-meta">
+                            <time>📅 2024-12-11</time>
+                            <span>💼 10 分鐘閱讀</span>
+                        </div>
+                        <div class="story-highlight">
+                            「Michael 拿著國稅局的補稅通知書，整個人呆坐在辦公室裡。200 萬的佣金支出被剔除，要補稅 40 萬，加上罰鍰可能超過 50 萬。他不懂：『明明有合約、有匯款紀錄，為什麼不能認列？』」
+                        </div>
+                        <div class="post-excerpt">
+                            <p>Michael 經營一家貿易公司，主要出口電子零件到香港。為了開拓市場，他透過香港 A 公司的採購經理 Johnson 介紹，成功談成了好幾筆大訂單。為了感謝 Johnson 的居間協助，Michael 支付了 200 萬台幣的佣金給他。</p>
+                            <p>一切看起來很合理：有簽約、有郵件往來、有匯款證明。Michael 理所當然地在年度報稅時，把這 200 萬列為「佣金支出」。沒想到，國稅局查稅時，直接把這筆佣金剔除，要求補稅...</p>
+                            <p><strong>問題出在哪裡？Johnson 是 A 公司的「員工」！</strong></p>
+                            <p>根據《營利事業所得稅查核準則》第 92 條規定，營利事業支付國外佣金時，有三種對象是<strong>不能認列</strong>的：</p>
+                            <p>❌ <strong>禁止對象一：出口廠商或其員工</strong><br>
+                            Johnson 雖然幫了 Michael 很大的忙，但他的身份是「A 公司（買方）的員工」。稅法認為，買方員工本來就應該為自己公司採購，Michael 付錢給他，有「利益輸送」或「回扣」的嫌疑。</p>
+                            <p>❌ <strong>禁止對象二：國外經銷商</strong><br>
+                            如果你付佣金給你的「經銷商」，稅局會質疑：經銷商靠賺差價獲利，為什麼還需要額外的佣金？這不合理。</p>
+                            <p>❌ <strong>禁止對象三：直接向你進貨的國外廠商</strong><br>
+                            例如，你出口給 B 公司，卻付佣金給 B 公司，這也說不通。但如果是付給「代理商」或「代銷商」，就可以認列，因為他們是真正的居間角色。</p>
+                            <p><strong>那什麼樣的佣金才能認列？</strong></p>
+                            <p>✅ <strong>獨立的第三方仲介</strong><br>
+                            例如，Michael 如果是透過「獨立的貿易顧問公司」或「專業仲介」來介紹客戶，這些佣金就沒問題。關鍵是：收款人不能是買方或賣方的「內部人」。</p>
+                            <p>✅ <strong>代理商或代銷商</strong><br>
+                            如果你透過代理商銷售產品，支付給代理商的佣金可以認列，因為他們的角色就是「居間銷售」。</p>
+                            <p><strong>Michael 的錯誤在哪裡？</strong></p>
+                            <p>1. <strong>沒有查清楚 Johnson 的身份</strong><br>
+                            Michael 以為 Johnson 是「獨立顧問」，沒想到他是 A 公司的正職員工。在簽約前，應該要求對方提供「獨立顧問」的證明，或確認對方不是買方公司的員工。</p>
+                            <p>2. <strong>沒有諮詢專業意見</strong><br>
+                            在支付大筆佣金前，Michael 應該先問會計師：「這樣的付款對象，稅法上認不認？」很多企業主以為「有合約就沒問題」，卻忽略了稅法對「支付對象」的嚴格限制。</p>
+                            <p>3. <strong>合約內容不夠完善</strong><br>
+                            即使佣金可以認列，你還需要證明「居間仲介的事實」。合約中應該明確記載：對方提供了哪些服務、介紹了哪些客戶、促成了哪些交易。光有一句「居間服務費」是不夠的。</p>
+                            <p><strong>如何避免 Michael 的悲劇？</strong></p>
+                            <p><strong>步驟一：確認收款人身份</strong><br>
+                            在簽約前，要求對方提供：<br>
+                            • 公司登記證明（如果是公司）<br>
+                            • 獨立顧問證明或營業執照<br>
+                            • 聲明書：證明自己不是買方或賣方的員工/關係人</p>
+                            <p><strong>步驟二：完整保留證據</strong><br>
+                            除了合約和匯款單，還要保留：<br>
+                            • 雙方往來的郵件（證明居間協調過程）<br>
+                            • 客戶介紹的具體紀錄<br>
+                            • 交易促成的時間軸</p>
+                            <p><strong>步驟三：合約內容要具體</strong><br>
+                            不要只寫「居間服務費」，要寫清楚：<br>
+                            • 介紹了哪些客戶（客戶名稱）<br>
+                            • 促成了哪些訂單（訂單編號、金額）<br>
+                            • 佣金計算方式（例如：交易金額的 2%）</p>
+                            <p><strong>步驟四：事前諮詢會計師</strong><br>
+                            特別是大額佣金（超過百萬），一定要在付款前問清楚：「這樣付可以嗎？」事後被剔除，不只要補稅，還有罰鍰和利息，損失更大。</p>
+                            <p><strong>Michael 的後續處理：</strong></p>
+                            <p>在我的協助下，Michael 向國稅局提出申覆，說明當初確實不知道 Johnson 是 A 公司員工，並提供了詳細的溝通紀錄。雖然最終還是無法認列這筆佣金，但因為「非故意逃漏稅」，罰鍰從原本的 1 倍降到 0.5 倍，總損失控制在 45 萬左右。</p>
+                            <p>這個教訓讓 Michael 學到：<strong>做國際貿易，不只要懂生意，更要懂稅法。</strong>現在他在簽任何佣金合約前，都會先來找我討論，確保每一筆支出都「站得住腳」。</p>
+                            <p><em>【會計師提醒】<br>
+                            國外佣金的認列規定非常嚴格，不是「有付就能認」。在支付前，務必確認三件事：<br>
+                            1. 收款人不是禁止對象（買方員工、經銷商、直接客戶）<br>
+                            2. 有完整的居間證明文件<br>
+                            3. 合約內容具體明確<br>
+                            記住：事前問清楚，遠比事後補稅便宜！</em></p>
+                        </div>
+                        <a href="#" class="read-more">了解國外佣金的認列規則 →</a>
+                    </article>
+
+                    <!-- Post 4 -->
+                    <article class="post-item">
+                        <span class="post-category">稅務知識</span>
+                        <h2><a href="#">老張的便當店困境：營業稅讓人頭痛的三個真相</a></h2>
+                        <div class="post-meta">
+                            <time>📅 2024-12-08</time>
+                            <span>🍱 8 分鐘閱讀</span>
+                        </div>
+                        <div class="story-highlight">
+                            「老張開便當店三十年，從沒想過有一天會因為『開不開發票』這件事失眠。」
+                        </div>
+                        <div class="post-excerpt">
+                            <p>老張的便當店月營業額剛好在 20 萬上下浮動。有人建議他申請免稅，有人說應該主動開發票比較好，還有人說可以「調整」一下營業額... 他越聽越糊塗。</p>
+                            <p>這是台灣小型創業者最常面臨的困境。營業稅看似簡單（不就是 5% 嗎？），但背後的「起徵點」、「進項稅額」、「銷項稅額」概念，卻讓許多人繳了冤枉稅還不知道。</p>
+                        </div>
+                        <a href="#" class="read-more">深入了解營業稅眉角 →</a>
+                    </article>
+
+                    <!-- Post 4 -->
+                    <article class="post-item">
+                        <span class="post-category">創業問答</span>
+                        <h2><a href="#">Lisa 的選擇：獨資、合夥還是公司？三種創業型態的真實代價</a></h2>
+                        <div class="post-meta">
+                            <time>📅 2024-12-05</time>
+                            <span>💼 10 分鐘閱讀</span>
+                        </div>
+                        <div class="story-highlight">
+                            「Lisa 坐在我的辦公室裡，手裡握著一份創業計畫書，問我：『到底該選哪一種？』她的眼神中充滿困惑。」
+                        </div>
+                        <div class="post-excerpt">
+                            <p>Lisa 想開一間網路服飾店，初期資金只有 50 萬。朋友 A 說：「先登記行號就好，簡單！」朋友 B 警告：「一定要開公司，不然出事你要賠到脫褲子！」</p>
+                            <p>獨資、合夥、有限公司、股份有限公司... 這些名詞背後，代表的是完全不同的責任、稅負、和經營彈性。</p>
+                        </div>
+                        <a href="business-type-comparison.html" class="read-more">找到適合你的創業型態 →</a>
+                    </article>
+
+                    <!-- Post 5 -->
+                    <article class="post-item">
+                        <span class="post-category">創業問答</span>
+                        <h2><a href="#">Tony 的煩惱：設立公司前，這八個關鍵問題你想清楚了嗎？</a></h2>
+                        <div class="post-meta">
+                            <time>📅 2024-12-04</time>
+                            <span>🏢 12 分鐘閱讀</span>
+                        </div>
+                        <div class="story-highlight">
+                            「Tony 興沖沖地來找我：『我要開公司了！聽說有限公司比較好，幫我辦一下！』我問他：『你想清楚了嗎？』他愣住了。」
+                        </div>
+                        <div class="post-excerpt">
+                            <p>Tony 是軟體工程師，想創業做 App 開發。他聽說「開公司比較專業」，所以直接決定要成立有限公司。但當我開始詢問細節時，他才發現自己根本還沒想清楚許多關鍵問題。</p>
+                            <p>設立公司不是填表格那麼簡單。選錯型態，輕則多繳稅、多花錢，重則影響未來募資、合夥、甚至承擔不必要的法律風險。</p>
+                        </div>
+                        <a href="startup-checklist.html" class="read-more">檢視你的創業準備清單 →</a>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                
+                <!-- Categories Section -->
+                <div class="sidebar-section">
+                    <h3>文章分類</h3>
+                    <ul class="category-list">
+                        <li class="category-item">
+                            <a href="#english">
+                                <span class="category-with-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                    </svg>
+                                    英語學習
+                                </span>
+                                <span class="category-count">3</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#tax">
+                                <span class="category-with-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                    </svg>
+                                    稅務知識
+                                </span>
+                                <span class="category-count">3</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#startup">
+                                <span class="category-with-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                        <path d="M2 17l10 5 10-5"></path>
+                                        <path d="M2 12l10 5 10-5"></path>
+                                    </svg>
+                                    創業問答
+                                </span>
+                                <span class="category-count">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Recent Posts Section -->
+                <div class="sidebar-section">
+                    <h3>近期文章</h3>
+                    
+                    <div class="recent-post-item">
+                        <div class="recent-post-title">
+                            <a href="#">Michael 的出口悲劇：200萬佣金被剔除</a>
+                        </div>
+                        <p class="recent-post-excerpt">貿易商 Michael 支付國外佣金卻被國稅局剔除，問題出在哪？三個你必須知道的禁止對象...</p>
+                        <span class="recent-post-date">2024-12-11</span>
+                    </div>
+
+                    <div class="recent-post-item">
+                        <div class="recent-post-title">
+                            <a href="#">The Coffee Meeting：從一杯咖啡學會商業英語</a>
+                        </div>
+                        <p class="recent-post-excerpt">Amy 第一次接待外國客戶時的尷尬經歷，以及如何掌握商業英語的情境理解力...</p>
+                        <span class="recent-post-date">2024-12-10</span>
+                    </div>
+
+                    <div class="recent-post-item">
+                        <div class="recent-post-title">
+                            <a href="#">台灣人背單字的五個迷思</a>
+                        </div>
+                        <p class="recent-post-excerpt">為什麼背了這麼多單字，卻還是說不出口？小美的故事帶你看清學習盲點...</p>
+                        <span class="recent-post-date">2024-12-09</span>
+                    </div>
+
+                    <div class="recent-post-item">
+                        <div class="recent-post-title">
+                            <a href="#">老張的便當店營業稅困境</a>
+                        </div>
+                        <p class="recent-post-excerpt">月營業額 20 萬上下，要不要開發票？三個你必須知道的營業稅真相...</p>
+                        <span class="recent-post-date">2024-12-08</span>
+                    </div>
+
+                    <div class="recent-post-item">
+                        <div class="recent-post-title">
+                            <a href="#">設立公司前的八個關鍵問題</a>
+                        </div>
+                        <p class="recent-post-excerpt">Tony 想要創業，但在設立公司前，有些問題必須先想清楚...</p>
+                        <span class="recent-post-date">2024-12-04</span>
+                    </div>
+
+                    <div class="recent-post-item">
+                        <div class="recent-post-title">
+                            <a href="#">Double Taxation 不是雙重課稅？</a>
+                        </div>
+                        <p class="recent-post-excerpt">國際稅務英語的五大陷阱，David 的跨境電商經驗談...</p>
+                        <span class="recent-post-date">2024-12-03</span>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <p><strong>SWAIS IDEA</strong></p>
+            <p class="footer-tagline">一位熱愛知識分享與專業傳承的執業會計師</p>
+            <p style="margin-top: 2rem; color: #94a3b8; font-size: 0.85rem;">
+                © 2024 SWAIS IDEA. 專業稅務諮詢請洽正式管道，本站內容僅供參考。
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

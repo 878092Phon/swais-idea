@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>創業準備清單 - SWAIS IDEA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .back-link {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #1e293b;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Content */
+        .content {
+            padding: 3rem 0;
+        }
+
+        .intro {
+            background: rgba(15, 23, 42, 0.03);
+            border-left: 4px solid #475569;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .intro p {
+            color: #334155;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Checklist Section */
+        .checklist-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .section-number {
+            background: #1e293b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            color: #1e293b;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .checklist-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e1;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checkbox:hover {
+            border-color: #64748b;
+        }
+
+        .checkbox.checked {
+            background: #1e293b;
+            border-color: #1e293b;
+            position: relative;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .item-content h3 {
+            font-size: 1.2rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .item-content p {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .item-content ul {
+            margin-top: 0.75rem;
+            padding-left: 1.5rem;
+        }
+
+        .item-content li {
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 1.75rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            color: #475569;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+
+        .contact-item svg {
+            stroke: #64748b;
+            flex-shrink: 0;
+        }
+
+        .contact-item strong {
+            color: #1e293b;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Print Button */
+        .print-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            .print-button, .back-link {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .print-button {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">SWAIS IDEA</a>
+                <a href="#" class="back-link" onclick="history.back(); return false;">← 回到部落格</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>📋 創業準備清單</h1>
+            <p>從構想到實踐，一步步檢視你的創業準備度</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container">
+        <div class="content">
+            
+            <div class="intro">
+                <p><strong>如何使用這份清單？</strong></p>
+                <p>創業不是衝動，而是系統性的準備。這份清單涵蓋了從商業模式到法律登記的各個環節，幫助你在創業前做好全面評估。</p>
+                <p>建議你：<br>
+                ✓ 逐項檢視，誠實評估自己的準備狀況<br>
+                ✓ 標記尚未完成的項目，制定行動計畫<br>
+                ✓ 在做出重大決策前，先諮詢專業人士</p>
+            </div>
+
+            <!-- Section 1: Business Model -->
+            <div class="checklist-section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <h2>商業模式與市場分析</h2>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>明確的商業模式</h3>
+                            <p>你知道如何賺錢嗎？收入來源是什麼？成本結構如何？</p>
+                            <ul>
+                                <li>產品或服務的價值主張是什麼？</li>
+                                <li>目標客戶是誰？他們的痛點是什麼？</li>
+                                <li>如何觸及客戶？（通路策略）</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>市場調查與競爭分析</h3>
+                            <p>了解你的市場規模、成長潛力，以及主要競爭對手。</p>
+                            <ul>
+                                <li>市場規模有多大？成長趨勢如何？</li>
+                                <li>主要競爭對手是誰？他們的優劣勢？</li>
+                                <li>你的差異化優勢在哪裡？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>損益預估與資金需求</h3>
+                            <p>預估至少前三年的營收、成本與獲利，以及需要多少啟動資金。</p>
+                            <ul>
+                                <li>每月固定成本是多少？（租金、人事、水電）</li>
+                                <li>變動成本佔營收的比例？</li>
+                                <li>什麼時候可以達到損益兩平？</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Legal Structure -->
+            <div class="checklist-section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <h2>公司型態與法律設立</h2>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>選擇適合的公司型態</h3>
+                            <p>獨資、合夥、有限公司、股份有限公司？根據你的需求選擇。</p>
+                            <ul>
+                                <li>你是一個人創業還是有合夥人？</li>
+                                <li>業務風險高不高？需要有限責任保護嗎？</li>
+                                <li>未來有募資計畫嗎？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>資本額規劃</h3>
+                            <p>資本額不是越高越好，要根據實際需求設定。</p>
+                            <ul>
+                                <li>初期營運需要多少資金？</li>
+                                <li>資本額是否影響政府補助資格？</li>
+                                <li>股東能實際出資的金額是多少？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>確定負責人與股東結構</h3>
+                            <p>誰當負責人？股份如何分配？這些決定會影響未來的營運與責任。</p>
+                            <ul>
+                                <li>負責人需要承擔哪些法律責任？</li>
+                                <li>股東之間的出資比例與分潤方式？</li>
+                                <li>是否需要簽訂股東協議？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>營業項目選擇</h3>
+                            <p>營業項目要寫對，第一項主要項目會影響稅率與補助資格。</p>
+                            <ul>
+                                <li>查詢「公司行號營業項目代碼表」</li>
+                                <li>確認主要項目與實際業務相符</li>
+                                <li>預留未來可能拓展的項目</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Tax Planning -->
+            <div class="checklist-section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <h2>稅務規劃與財務管理</h2>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>了解應繳的稅</h3>
+                            <p>營業稅、營所稅、個人綜所稅，每一種稅的規定都不同。</p>
+                            <ul>
+                                <li>月營業額超過 20 萬要開發票嗎？</li>
+                                <li>公司制與行號的稅負差異？</li>
+                                <li>哪些費用可以列報？哪些不行？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>建立會計制度</h3>
+                            <p>從第一天就要做好帳務管理，不要等到報稅才開始整理。</p>
+                            <ul>
+                                <li>使用會計軟體或人工記帳？</li>
+                                <li>所有收入與支出都有憑證嗎？</li>
+                                <li>什麼時候該請會計師？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>申請青創貸款或政府補助</h3>
+                            <p>如果符合資格，這些資源可以幫你省下不少成本。</p>
+                            <ul>
+                                <li>是否符合青年創業貸款資格？（45 歲以下）</li>
+                                <li>有哪些創業補助可以申請？</li>
+                                <li>申請時間與文件準備？</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Operations -->
+            <div class="checklist-section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <h2>營運準備與風險管理</h2>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>建立供應鏈與合作夥伴</h3>
+                            <p>誰是你的供應商？如何確保穩定供貨？合約條款是否清楚？</p>
+                            <ul>
+                                <li>至少有 2-3 家備用供應商</li>
+                                <li>簽訂正式合約，明確權利義務</li>
+                                <li>付款條件與品質保證</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>保險規劃</h3>
+                            <p>創業有風險，適當的保險可以降低損失。</p>
+                            <ul>
+                                <li>公司需要哪些保險？（產品責任險、營業中斷險）</li>
+                                <li>個人保險是否足夠？（醫療、意外）</li>
+                                <li>員工勞健保如何處理？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>智慧財產權保護</h3>
+                            <p>商標、專利、著作權，該申請的要提早申請。</p>
+                            <ul>
+                                <li>品牌名稱與 Logo 是否申請商標？</li>
+                                <li>技術或產品是否需要專利保護？</li>
+                                <li>員工或合作方的保密協議？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>退場機制</h3>
+                            <p>創業不一定會成功，事前想好如何結束也很重要。</p>
+                            <ul>
+                                <li>什麼情況下會停止營運？（停損點）</li>
+                                <li>如何處理公司的資產與負債？</li>
+                                <li>與合夥人的退場協議？</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Personal Preparation -->
+            <div class="checklist-section">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <h2>個人準備與心理建設</h2>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>生活備用金</h3>
+                            <p>創業初期可能沒有收入，你有足夠的生活費嗎？</p>
+                            <ul>
+                                <li>建議至少準備 6-12 個月的生活費</li>
+                                <li>家人是否支持你創業？</li>
+                                <li>有其他收入來源嗎？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>時間管理與工作生活平衡</h3>
+                            <p>創業初期會非常忙碌，你準備好了嗎？</p>
+                            <ul>
+                                <li>每天工作 12 小時以上，能持續多久？</li>
+                                <li>家庭與工作如何平衡？</li>
+                                <li>壓力大時如何調適？</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                        <div class="item-content">
+                            <h3>持續學習的心態</h3>
+                            <p>創業是不斷解決問題的過程，需要持續學習。</p>
+                            <ul>
+                                <li>你願意學習不熟悉的領域嗎？（行銷、財務、法律）</li>
+                                <li>如何建立學習與成長的習慣？</li>
+                                <li>有導師或前輩可以請教嗎？</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2>💬 需要專業諮詢？</h2>
+                <p>創業路上遇到任何稅務、財務或法律問題，歡迎隨時聯繫我</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span><strong>Email:</strong> shenphon@gmail.com</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span><strong>Line ID:</strong> SWAIS</span>
+                    </div>
+                </div>
+
+                <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #64748b;">
+                    ⏰ 服務時間：週一至週五 09:30-17:00<br>
+                    首次諮詢免費（30 分鐘）
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>SWAIS IDEA</strong> - 一位熱愛知識分享與專業傳承的執業會計師</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2024 SWAIS IDEA. 本清單僅供參考，實際情況請諮詢專業人士。</p>
+        </div>
+    </footer>
+
+    <!-- Print Button -->
+    <button class="print-button" onclick="window.print()">🖨️ 列印清單</button>
+
+    <script>
+        // Save checkbox states to localStorage
+        document.querySelectorAll('.checkbox').forEach((checkbox, index) => {
+            // Load saved state
+            const saved = localStorage.getItem(`checkbox-${index}`);
+            if (saved === 'checked') {
+                checkbox.classList.add('checked');
+            }
+
+            // Save state on click
+            checkbox.addEventListener('click', function() {
+                if (this.classList.contains('checked')) {
+                    localStorage.setItem(`checkbox-${index}`, 'checked');
+                } else {
+                    localStorage.removeItem(`checkbox-${index}`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

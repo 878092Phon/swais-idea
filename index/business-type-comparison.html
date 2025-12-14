@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>創業型態比較表 - SWAIS IDEA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .back-link {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #1e293b;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content */
+        .content {
+            padding: 3rem 0;
+        }
+
+        .intro {
+            background: rgba(15, 23, 42, 0.03);
+            border-left: 4px solid #475569;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .intro p {
+            color: #334155;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Table Container */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 3rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 900px;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+            padding: 1.25rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 2px solid #0f172a;
+        }
+
+        th:first-child {
+            width: 180px;
+            position: sticky;
+            left: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+            font-size: 0.95rem;
+        }
+
+        td:first-child {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f1f5f9;
+        }
+
+        tr:hover td:first-child {
+            background: #e2e8f0;
+        }
+
+        .highlight {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .good {
+            color: #166534;
+        }
+
+        .bad {
+            color: #991b1b;
+        }
+
+        .neutral {
+            color: #475569;
+        }
+
+        /* Recommendation Section */
+        .recommendation {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .recommendation h2 {
+            font-size: 1.75rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .recommendation-card {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .recommendation-card h3 {
+            font-size: 1.2rem;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .recommendation-card ul {
+            padding-left: 1.25rem;
+            color: #475569;
+        }
+
+        .recommendation-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Key Points */
+        .key-points {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .key-points h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        .key-points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .key-point {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .key-point-icon {
+            width: 40px;
+            height: 40px;
+            background: #1e293b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .key-point-content h4 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .key-point-content p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 1.75rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            color: #475569;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+
+        .contact-item svg {
+            stroke: #64748b;
+            flex-shrink: 0;
+        }
+
+        .contact-item strong {
+            color: #1e293b;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Print Button */
+        .print-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            .print-button, .back-link, .contact-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .table-container {
+                border-radius: 0;
+                margin-left: -24px;
+                margin-right: -24px;
+            }
+
+            .recommendation-grid,
+            .key-points-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .print-button {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">SWAIS IDEA</a>
+                <a href="#" class="back-link" onclick="history.back(); return false;">← 回到部落格</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>📊 創業型態比較表</h1>
+            <p>獨資、合夥、有限公司、股份有限公司？一張表格讓你看懂所有差異</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container">
+        <div class="content">
+            
+            <div class="intro">
+                <p><strong>選擇創業型態前，你需要知道：</strong></p>
+                <p>公司型態不只是「登記形式」的差異，而是會影響你的責任、稅負、募資能力、以及未來發展的彈性。選錯了，輕則多繳稅、多花錢，重則承擔不必要的風險，甚至錯失募資機會。</p>
+                <p>這張比較表整理了台灣常見的五種創業型態，從設立難度、責任範圍、到募資適合度，幫助你做出最適合的選擇。</p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>比較項目</th>
+                            <th>獨資商號</th>
+                            <th>合夥商號</th>
+                            <th>有限公司</th>
+                            <th>股份有限公司</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>法律性質</td>
+                            <td>非法人組織<br>個人事業</td>
+                            <td>非法人組織<br>合夥事業</td>
+                            <td class="good">法人組織<br>獨立法律人格</td>
+                            <td class="good">法人組織<br>獨立法律人格</td>
+                        </tr>
+                        <tr>
+                            <td>最低資本額</td>
+                            <td class="good">無限制</td>
+                            <td class="good">無限制</td>
+                            <td class="good">無限制（建議10萬以上）</td>
+                            <td>新台幣 <span class="highlight">100萬元</span></td>
+                        </tr>
+                        <tr>
+                            <td>股東/出資人數</td>
+                            <td>1人</td>
+                            <td>2人以上</td>
+                            <td>1-50人</td>
+                            <td>2人以上<br>（可無上限）</td>
+                        </tr>
+                        <tr>
+                            <td>設立費用</td>
+                            <td class="good">約 5千-1萬元<br>（最便宜）</td>
+                            <td>約 1-2萬元</td>
+                            <td>約 5-10萬元<br>（含會計師簽證）</td>
+                            <td>約 10-15萬元<br>（含會計師簽證）</td>
+                        </tr>
+                        <tr>
+                            <td>設立難度</td>
+                            <td class="good">★☆☆☆☆<br>最簡單</td>
+                            <td>★★☆☆☆<br>需合夥契約</td>
+                            <td>★★★☆☆<br>需會計師資本額查核</td>
+                            <td>★★★★☆<br>需開股東會、驗資</td>
+                        </tr>
+                        <tr>
+                            <td>法律責任</td>
+                            <td class="bad">⚠️ <strong>無限責任</strong><br>個人財產需負債</td>
+                            <td class="bad">⚠️ <strong>無限連帶責任</strong><br>夥伴欠債你要還</td>
+                            <td class="good">✓ <strong>有限責任</strong><br>僅以出資額為限</td>
+                            <td class="good">✓ <strong>有限責任</strong><br>僅以出資額為限</td>
+                        </tr>
+                        <tr>
+                            <td>適用稅制</td>
+                            <td>綜合所得稅<br>（個人所得級距 5-40%）</td>
+                            <td>綜合所得稅<br>（各合夥人分別申報）</td>
+                            <td>營利事業所得稅<br>（20%）+ 股東分配股利課稅</td>
+                            <td>營利事業所得稅<br>（20%）+ 股東分配股利課稅</td>
+                        </tr>
+                        <tr>
+                            <td>盈餘分配</td>
+                            <td>全歸負責人</td>
+                            <td>依合夥契約分配</td>
+                            <td>依持股比例分配</td>
+                            <td>依持股比例分配</td>
+                        </tr>
+                        <tr>
+                            <td>股權轉讓</td>
+                            <td class="bad">❌ 不適用</td>
+                            <td class="bad">困難<br>需全體合夥人同意</td>
+                            <td class="neutral">可轉讓<br>但需其他股東同意</td>
+                            <td class="good">✓ 容易轉讓<br>可自由買賣</td>
+                        </tr>
+                        <tr>
+                            <td>募資適合度</td>
+                            <td class="bad">❌ 不適合<br>無法引進投資人</td>
+                            <td class="bad">❌ 不適合<br>責任風險高</td>
+                            <td class="neutral">⚠️ 部分適合<br>適合小額募資</td>
+                            <td class="good">✓ <strong>最適合</strong><br>適合大額募資、IPO</td>
+                        </tr>
+                        <tr>
+                            <td>是否需要設立董事會</td>
+                            <td>❌</td>
+                            <td>❌</td>
+                            <td>❌<br>（但需有董事）</td>
+                            <td>✓ 需要<br>（至少3席董事）</td>
+                        </tr>
+                        <tr>
+                            <td>是否需開股東會</td>
+                            <td>❌</td>
+                            <td>❌</td>
+                            <td>✓ 需要<br>（每年至少1次）</td>
+                            <td>✓ 需要<br>（每年至少1次）</td>
+                        </tr>
+                        <tr>
+                            <td>會計帳務要求</td>
+                            <td class="good">較簡單<br>可用簡易帳</td>
+                            <td>較簡單<br>需分帳紀錄</td>
+                            <td>完整帳務<br>需編製財報</td>
+                            <td>完整帳務<br>需編製財報、查核</td>
+                        </tr>
+                        <tr>
+                            <td>年度申報義務</td>
+                            <td>營業稅（雙月）<br>個人綜所稅（年度）</td>
+                            <td>營業稅（雙月）<br>各合夥人綜所稅</td>
+                            <td>營業稅（雙月）<br>營所稅（年度）<br>股東會</td>
+                            <td>營業稅（雙月）<br>營所稅（年度）<br>股東會、董事會</td>
+                        </tr>
+                        <tr>
+                            <td>適合對象</td>
+                            <td>• 個人接案<br>• 小型零售<br>• 風險低的服務業</td>
+                            <td class="bad">⚠️ <strong>不建議</strong><br>風險太高</td>
+                            <td class="good">• 小型新創<br>• 電商<br>• 需有限責任保護<br>• 2-3 人合夥</td>
+                            <td class="good">• 需募資的新創<br>• 未來想 IPO<br>• 大型事業<br>• 多人股東結構</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recommendation Section -->
+            <div class="recommendation">
+                <h2>💡 募資建議：選對型態，錢才會進來</h2>
+                <p style="color: #1e40af; font-size: 1.05rem; margin-bottom: 1rem;">
+                    如果你有募資計畫，公司型態的選擇會直接影響投資人的意願。以下是針對不同募資階段的建議：
+                </p>
+
+                <div class="recommendation-grid">
+                    <div class="recommendation-card">
+                        <h3>🚫 完全不適合募資</h3>
+                        <ul>
+                            <li><strong>獨資商號：</strong>無法引進股東</li>
+                            <li><strong>合夥商號：</strong>投資人不敢進來（怕承擔無限責任）</li>
+                        </ul>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <h3>⚠️ 小額募資可考慮</h3>
+                        <ul>
+                            <li><strong>有限公司：</strong>適合天使輪、親友輪</li>
+                            <li>募資金額：100-500萬</li>
+                            <li>⚠️ 缺點：股權轉讓較麻煩，難吸引 VC</li>
+                        </ul>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <h3>✅ 最適合募資</h3>
+                        <ul>
+                            <li><strong>股份有限公司：</strong>創投、IPO 唯一選擇</li>
+                            <li>募資金額：500萬以上</li>
+                            <li>✓ 股權清楚、容易轉讓、制度完整</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem;">
+                    <h4 style="color: #1e293b; margin-bottom: 1rem;">📌 實務建議</h4>
+                    <p style="color: #475569; line-height: 1.8;">
+                        如果你「確定」未來會募資，<strong>一開始就設立股份有限公司</strong>，雖然成本較高，但可以避免日後從有限公司改制成股份有限公司的麻煩（需要重新驗資、股東會決議、變更登記，費時費力）。<br><br>
+                        如果「不確定」會不會募資，可以先設立有限公司，等到真的要募資時再改制。但要注意：改制需要時間成本，可能會影響募資時程。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Key Points -->
+            <div class="key-points">
+                <h3>🎯 選擇公司型態的四大關鍵問題</h3>
+                <div class="key-points-grid">
+                    <div class="key-point">
+                        <div class="key-point-icon">1</div>
+                        <div class="key-point-content">
+                            <h4>你是一個人還是多人？</h4>
+                            <p>一個人 → 獨資商號或有限公司<br>
+                            多人 → 有限公司或股份有限公司<br>
+                            <strong>絕對不要選合夥商號！</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        <div class="key-point-icon">2</div>
+                        <div class="key-point-content">
+                            <h4>你的業務風險高嗎？</h4>
+                            <p>風險低（如接案、顧問）→ 獨資可以<br>
+                            風險高（如製造、餐飲、電商）→ 一定要選有限公司</p>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        <div class="key-point-icon">3</div>
+                        <div class="key-point-content">
+                            <h4>你需要募資嗎？</h4>
+                            <p>不需要 → 有限公司即可<br>
+                            確定需要 → 直接設股份有限公司<br>
+                            不確定 → 先有限公司，日後可改制</p>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        <div class="key-point-icon">4</div>
+                        <div class="key-point-content">
+                            <h4>你的資金充裕嗎？</h4>
+                            <p>資金緊張 → 先獨資或有限公司<br>
+                            資金充裕且需募資 → 股份有限公司<br>
+                            設立成本與未來發展要一起考慮</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2>💬 還是不知道該選哪一種？</h2>
+                <p>每個創業者的情況不同，歡迎預約免費諮詢，讓我根據你的實際狀況提供建議</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span><strong>Email:</strong> shenphon@gmail.com</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span><strong>Line ID:</strong> SWAIS</span>
+                    </div>
+                </div>
+
+                <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #64748b;">
+                    ⏰ 服務時間：週一至週五 09:30-17:00<br>
+                    首次諮詢免費（30 分鐘）
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>SWAIS IDEA</strong> - 一位熱愛知識分享與專業傳承的執業會計師</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2024 SWAIS IDEA. 本比較表僅供參考，實際情況請諮詢專業人士。</p>
+        </div>
+    </footer>
+
+    <!-- Print Button -->
+    <button class="print-button" onclick="window.print()">🖨️ 列印比較表</button>
+
+</body>
+</html>

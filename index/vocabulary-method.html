@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWAIS 建議的科學背單字方法 - SWAIS IDEA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .back-link {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #1e293b;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content */
+        .content {
+            padding: 3rem 0;
+        }
+
+        .intro {
+            background: rgba(15, 23, 42, 0.03);
+            border-left: 4px solid #475569;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .intro p {
+            color: #334155;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro strong {
+            color: #1e293b;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .section h3 {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin: 2rem 0 1rem;
+        }
+
+        .section p {
+            color: #475569;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .section ul, .section ol {
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section li {
+            color: #475569;
+            margin-bottom: 0.75rem;
+            line-height: 1.8;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: #1e40af;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box p {
+            color: #1e40af;
+            font-size: 1.05rem;
+        }
+
+        /* Review Schedule Table */
+        .schedule-container {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .schedule-container h3 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .schedule-table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        td:first-child {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+            text-align: left;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f1f5f9;
+        }
+
+        .day-cell {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .review-mark {
+            color: #dc2626;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #1e293b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 1.2rem;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-content p {
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        /* App Recommendations */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .app-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .app-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .app-card h4 {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .app-card p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .app-features {
+            padding-left: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .app-features li {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tips Box */
+        .tips-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tips-box h4 {
+            color: #92400e;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .tips-box ul {
+            padding-left: 1.5rem;
+        }
+
+        .tips-box li {
+            color: #78350f;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 1.75rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            color: #475569;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Print Button */
+        .print-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            .print-button, .back-link, .contact-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-table {
+                overflow-x: scroll;
+            }
+
+            table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">SWAIS IDEA</a>
+                <a href="#" class="back-link" onclick="history.back(); return false;">← 回到部落格</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>📚 SWAIS 建議的科學背單字方法</h1>
+            <p>基於艾賓浩斯遺忘曲線，讓你用最少時間記住最多單字</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container">
+        <div class="content">
+            
+            <div class="intro">
+                <p><strong>為什麼你背單字總是記不住？</strong></p>
+                <p>問題不在你的記憶力，而在於你用錯了方法。德國心理學家艾賓浩斯（Hermann Ebbinghaus）在 1885 年發現了「遺忘曲線」：人類在學習新資訊後，如果不復習，會在極短時間內忘記大部分內容。</p>
+                <p><strong>關鍵數據：</strong></p>
+                <ul style="padding-left: 2rem; margin-top: 1rem;">
+                    <li>20 分鐘後：遺忘 42%</li>
+                    <li>1 小時後：遺忘 56%</li>
+                    <li>1 天後：遺忘 74%</li>
+                    <li>1 週後：遺忘 77%</li>
+                    <li>1 個月後：遺忘 79%</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>但好消息是：</strong>只要在「正確的時間點」復習，就能大幅降低遺忘率，讓單字真正進入長期記憶！</p>
+            </div>
+
+            <!-- Section 1: The Method -->
+            <div class="section">
+                <h2>🎯 核心方法：5 次複習法</h2>
+                <p>根據艾賓浩斯遺忘曲線，<strong>在遺忘發生前進行復習</strong>，可以將記憶從短期轉化為長期。SWAIS 建議的「5 次複習法」是經過科學驗證的最有效方法：</p>
+
+                <div class="highlight-box">
+                    <h3>📅 黃金複習時間點</h3>
+                    <p><strong>第 1 次：</strong>學習後 20 分鐘內（當天）<br>
+                    <strong>第 2 次：</strong>學習後 1 天<br>
+                    <strong>第 3 次：</strong>學習後 7 天<br>
+                    <strong>第 4 次：</strong>學習後 15 天<br>
+                    <strong>第 5 次：</strong>學習後 30 天</p>
+                </div>
+
+                <p>完成這 5 次複習後，單字會進入你的長期記憶，幾乎不會再忘記。</p>
+            </div>
+
+            <!-- Section 2: Review Schedule -->
+            <div class="schedule-container">
+                <h3>📆 30 天複習計畫表範例</h3>
+                <p style="text-align: center; color: #475569; margin-bottom: 1.5rem;">
+                    假設你在 <strong>1/1（一）</strong>學習了一組新單字，以下是你的複習時程：
+                </p>
+
+                <div class="schedule-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>複習次數</th>
+                                <th>時間間隔</th>
+                                <th>複習日期</th>
+                                <th>星期</th>
+                                <th>備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>初次學習</td>
+                                <td>-</td>
+                                <td class="day-cell">1/1</td>
+                                <td>週一</td>
+                                <td>學習 20 個新單字</td>
+                            </tr>
+                            <tr>
+                                <td><span class="review-mark">第 1 次</span></td>
+                                <td>20 分鐘後</td>
+                                <td class="day-cell">1/1</td>
+                                <td>週一</td>
+                                <td>當天晚上複習一次</td>
+                            </tr>
+                            <tr>
+                                <td><span class="review-mark">第 2 次</span></td>
+                                <td>1 天後</td>
+                                <td class="day-cell">1/2</td>
+                                <td>週二</td>
+                                <td>隔天複習</td>
+                            </tr>
+                            <tr>
+                                <td><span class="review-mark">第 3 次</span></td>
+                                <td>7 天後</td>
+                                <td class="day-cell">1/8</td>
+                                <td>週一</td>
+                                <td>一週後複習</td>
+                            </tr>
+                            <tr>
+                                <td><span class="review-mark">第 4 次</span></td>
+                                <td>15 天後</td>
+                                <td class="day-cell">1/16</td>
+                                <td>週二</td>
+                                <td>半個月後複習</td>
+                            </tr>
+                            <tr>
+                                <td><span class="review-mark">第 5 次</span></td>
+                                <td>30 天後</td>
+                                <td class="day-cell">1/31</td>
+                                <td>週三</td>
+                                <td>一個月後最後複習</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p style="margin-top: 1.5rem; text-align: center; color: #475569; font-size: 0.95rem;">
+                    💡 <strong>提示：</strong>可以使用手機 App 設定提醒，確保不會錯過複習時間！
+                </p>
+            </div>
+
+            <!-- Section 3: Step by Step -->
+            <div class="section">
+                <h2>📝 具體操作步驟</h2>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>學習階段：理解而非死背</h4>
+                            <p><strong>不要：</strong>單純看中文翻譯，重複抄寫 10 遍</p>
+                            <p><strong>應該：</strong></p>
+                            <ul>
+                                <li>看英文解釋（用英文學英文）</li>
+                                <li>看例句，理解單字在句子中如何使用</li>
+                                <li>發音練習，大聲唸出來 3 次</li>
+                                <li>嘗試用這個字造一個跟自己相關的句子</li>
+                            </ul>
+                            <p><strong>時間：</strong>每個單字花 1-2 分鐘，一次學 20 個字（約 30-40 分鐘）</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>第 1 次複習：20 分鐘後（當天）</h4>
+                            <p><strong>方法：</strong>遮住中文，看英文單字能否想起意思</p>
+                            <p><strong>重點：</strong></p>
+                            <ul>
+                                <li>記得的：快速看過，確認印象</li>
+                                <li>忘記的：重新看英文解釋和例句</li>
+                                <li>模糊的：標記起來，下次重點複習</li>
+                            </ul>
+                            <p><strong>時間：</strong>約 10-15 分鐘</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>第 2 次複習：1 天後</h4>
+                            <p><strong>方法：</strong>使用「主動回想」而非「重新學習」</p>
+                            <p><strong>技巧：</strong></p>
+                            <ul>
+                                <li>只看英文單字，嘗試在腦中回想意思</li>
+                                <li>回想不起來才看答案</li>
+                                <li>重點複習前一天標記的模糊單字</li>
+                            </ul>
+                            <p><strong>時間：</strong>約 10 分鐘</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>第 3-5 次複習：7 天、15 天、30 天</h4>
+                            <p><strong>方法：</strong>快速檢視，重點複習仍不熟的字</p>
+                            <p><strong>建議：</strong></p>
+                            <ul>
+                                <li>第 3 次：約 5-8 分鐘</li>
+                                <li>第 4 次：約 5 分鐘</li>
+                                <li>第 5 次：約 3-5 分鐘</li>
+                            </ul>
+                            <p><strong>目標：</strong>到第 5 次複習時，應該能輕鬆記住 90% 以上的單字</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Apps -->
+            <div class="section">
+                <h2>📱 推薦使用的 APP（台灣可用）</h2>
+                <p>要執行這套複習計畫，手動記錄太麻煩，容易忘記。以下是 SWAIS 推薦的 3 款 APP，都支援「間隔重複」功能，可以自動提醒你複習時間：</p>
+
+                <div class="app-grid">
+                    <div class="app-card">
+                        <h4>
+                            <div class="app-icon">A</div>
+                            Anki
+                        </h4>
+                        <p><strong>類型：</strong>間隔重複記憶卡系統（免費）</p>
+                        <p><strong>特色：</strong></p>
+                        <ul class="app-features">
+                            <li>✓ 完全遵循艾賓浩斯遺忘曲線</li>
+                            <li>✓ 自動計算最佳複習時間</li>
+                            <li>✓ 可自建牌組或下載共享牌組</li>
+                            <li>✓ 支援圖片、音檔、例句</li>
+                            <li>✓ 跨平台同步（手機、電腦）</li>
+                        </ul>
+                        <p style="margin-top: 1rem; color: #1e40af;"><strong>最適合：</strong>認真想系統化學習的人（有學習曲線）</p>
+                    </div>
+
+                    <div class="app-card">
+                        <h4>
+                            <div class="app-icon">Q</div>
+                            Quizlet
+                        </h4>
+                        <p><strong>類型：</strong>線上學習卡片（免費 + 付費）</p>
+                        <p><strong>特色：</strong></p>
+                        <ul class="app-features">
+                            <li>✓ 介面友善，上手快</li>
+                            <li>✓ 多種學習模式（配對、測驗、遊戲）</li>
+                            <li>✓ 龐大的公開學習集</li>
+                            <li>✓ 支援語音發音</li>
+                            <li>✓ 可設定學習目標和提醒</li>
+                        </ul>
+                        <p style="margin-top: 1rem; color: #1e40af;"><strong>最適合：</strong>想要有趣學習方式的人</p>
+                    </div>
+
+                    <div class="app-card">
+                        <h4>
+                            <div class="app-icon">M</div>
+                            Memrise
+                        </h4>
+                        <p><strong>類型：</strong>語言學習 APP（免費 + 付費）</p>
+                        <p><strong>特色：</strong></p>
+                        <ul class="app-features">
+                            <li>✓ 遊戲化學習體驗</li>
+                            <li>✓ 母語者發音影片</li>
+                            <li>✓ 智能複習提醒</li>
+                            <li>✓ 情境式學習（不只背單字）</li>
+                            <li>✓ 進度追蹤與統計</li>
+                        </ul>
+                        <p style="margin-top: 1rem; color: #1e40af;"><strong>最適合：</strong>喜歡互動學習的初學者</p>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <h4>💡 選擇 APP 的建議</h4>
+                    <ul>
+                        <li><strong>如果你很自律，想要最有效率：</strong>選 Anki（功能最強大）</li>
+                        <li><strong>如果你想要簡單好用，快速上手：</strong>選 Quizlet（最平衡）</li>
+                        <li><strong>如果你容易放棄，需要遊戲化激勵：</strong>選 Memrise（最有趣）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5: Additional Tips -->
+            <div class="section">
+                <h2>🎯 進階技巧：讓效果加倍</h2>
+
+                <h3>1. 主動回想 > 被動重讀</h3>
+                <p>複習時，<strong>先遮住答案，強迫自己回想</strong>，而不是直接重看一遍。研究顯示，主動回想的記憶效果是被動重讀的 2-3 倍。</p>
+
+                <h3>2. 分散學習 > 集中學習</h3>
+                <p>每天學 20 個字，持續 30 天（總共 600 字），效果遠勝於一天學 600 個字。大腦需要時間鞏固記憶。</p>
+
+                <h3>3. 情境化學習</h3>
+                <p>不要只背單字，要把單字放入句子中學習。例如：</p>
+                <ul>
+                    <li>❌ 不好：implement = 實施</li>
+                    <li>✓ 好：We will <strong>implement</strong> the new policy next month.（我們將在下個月實施新政策）</li>
+                </ul>
+
+                <h3>4. 多感官學習</h3>
+                <p>不要只用眼睛看，要：</p>
+                <ul>
+                    <li>👄 <strong>唸出來</strong>（聽覺記憶）</li>
+                    <li>✍️ <strong>寫下來</strong>（動覺記憶）</li>
+                    <li>🖼️ <strong>想像畫面</strong>（視覺記憶）</li>
+                    <li>💬 <strong>造句使用</strong>（實際應用）</li>
+                </ul>
+
+                <h3>5. 建立「單字連結網」</h3>
+                <p>不要孤立地記單字，要建立關聯：</p>
+                <ul><function_calls>
+<invoke name="artifacts">
+<parameter name="command">update</parameter>
+<parameter name="id">vocabulary_method</parameter>
+<parameter name="old_str">                <h3>5. 建立「單字連結網」</h3>
+<p>不要孤立地記單字，要建立關聯：</p>
+<ul>
+</parameter>
+<parameter name="new_str">                <h3>5. 建立「單字連結網」</h3>
+<p>不要孤立地記單字，要建立關聯：</p>
+<ul>
+<li><strong>同義字：</strong>happy → cheerful, joyful, delighted</li>
+<li><strong>反義字：</strong>happy → sad, unhappy, miserable</li>
+<li><strong>詞性變化：</strong>happy → happiness (n.), happily (adv.)</li>
+<li><strong>主題群組：</strong>將「情緒類」單字一起學</li>
+</ul>
+</div>
+<!-- Section 6: Common Mistakes -->
+        <div class="section">
+            <h2>⚠️ 常見錯誤：請避免</h2>
+
+            <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0;">
+                <h4 style="color: #991b1b; margin-bottom: 1rem;">❌ 錯誤一：一次學太多</h4>
+                <p style="color: #7f1d1d;">很多人雄心壯志，第一天就學 100 個字，結果第二天就放棄了。</p>
+                <p style="color: #7f1d1d; margin-top: 0.5rem;"><strong>建議：</strong>每天 20-30 個字就好，重點是「持續」。</p>
+            </div>
+
+            <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0;">
+                <h4 style="color: #991b1b; margin-bottom: 1rem;">❌ 錯誤二：只背不復習</h4>
+                <p style="color: #7f1d1d;">學了新單字卻不按時複習，等於白學。記憶會在 24 小時內快速消退。</p>
+                <p style="color: #7f1d1d; margin-top: 0.5rem;"><strong>建議：</strong>使用 APP 設定提醒，確保按時複習。</p>
+            </div>
+
+            <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0;">
+                <h4 style="color: #991b1b; margin-bottom: 1rem;">❌ 錯誤三：用中文記憶</h4>
+                <p style="color: #7f1d1d;">只記「implement = 實施」，使用時還要經過「中文翻譯」這一步，速度慢且不精確。</p>
+                <p style="color: #7f1d1d; margin-top: 0.5rem;"><strong>建議：</strong>直接看英文解釋和例句，建立「英文→英文」的思維。</p>
+            </div>
+
+            <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0;">
+                <h4 style="color: #991b1b; margin-bottom: 1rem;">❌ 錯誤四：死記硬背</h4>
+                <p style="color: #7f1d1d;">重複抄寫 20 遍，卻不理解單字的真正用法，考試可能會，實際對話卻用不出來。</p>
+                <p style="color: #7f1d1d; margin-top: 0.5rem;"><strong>建議：</strong>每個字至少看 3 個不同的例句，理解使用情境。</p>
+            </div>
+        </div>
+
+        <!-- Section 7: Success Plan -->
+        <div class="section">
+            <h2>📈 30 天挑戰：從今天開始</h2>
+            
+            <div class="highlight-box">
+                <h3>🎯 設定你的目標</h3>
+                <p><strong>目標：</strong>30 天記住 600 個單字（每天 20 個）<br>
+                <strong>每日時間投入：</strong>學習 30 分鐘 + 複習 10-15 分鐘<br>
+                <strong>成功關鍵：</strong>不是一天學很多，而是每天都學</p>
+            </div>
+
+            <h3>實施步驟：</h3>
+            <ol style="padding-left: 2rem; margin: 1.5rem 0;">
+                <li style="margin-bottom: 1rem;"><strong>今天（第 0 天）：</strong>
+                    <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>下載 Anki / Quizlet / Memrise（選一個）</li>
+                        <li>準備好單字來源（課本、單字書、或線上資源）</li>
+                        <li>設定每日提醒（早上學新字、晚上複習）</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 1rem;"><strong>第 1 天（1/1）：</strong>
+                    <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>學習第 1 組 20 個單字（早上 30 分鐘）</li>
+                        <li>第 1 次複習：當天晚上（10 分鐘）</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 1rem;"><strong>第 2 天（1/2）：</strong>
+                    <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>複習第 1 組（第 2 次，10 分鐘）</li>
+                        <li>學習第 2 組 20 個單字（30 分鐘）</li>
+                        <li>複習第 2 組（第 1 次，10 分鐘）</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 1rem;"><strong>第 8 天（1/8）：</strong>
+                    <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>複習第 1 組（第 3 次，5 分鐘）</li>
+                        <li>繼續學習新單字 + 按表複習其他組</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 1rem;"><strong>持續 30 天...</strong></li>
+            </ol>
+
+            <p style="color: #1e40af; font-weight: 600; font-size: 1.1rem; padding: 1.5rem; background: #f0f9ff; border-radius: 8px; margin-top: 2rem;">
+                💪 <strong>堅持下去的秘訣：</strong>把複習變成「習慣」而非「任務」。設定固定時間（例如：每天早上 7:00-7:30 學新字，晚上 9:00-9:10 複習），讓它成為生活的一部分。
+            </p>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2>📬 學習路上有任何問題？</h2>
+            <p>如果在執行過程中遇到困難，或想要更個人化的學習建議，歡迎聯繫我</p>
+            
+            <div style="display: flex; gap: 1rem; max-width: 400px; margin: 0 auto; flex-direction: column;">
+                <div style="background: white; padding: 1rem; border-radius: 8px; display: flex; align-items: center; gap: 0.75rem; justify-content: center;">
+                    <strong>Email:</strong> shenphon@gmail.com
+                </div>
+                <div style="background: white; padding: 1rem; border-radius: 8px; display: flex; align-items: center; gap: 0.75rem; justify-content: center;">
+                    <strong>Line ID:</strong> SWAIS
+                </div>
+            </div>
+
+            <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #64748b;">
+                ⏰ 服務時間：週一至週五 09:30-17:00<br>
+                首次諮詢免費（30 分鐘）
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p><strong>SWAIS IDEA</strong> - 一位熱愛知識分享與專業傳承的執業會計師</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2024 SWAIS IDEA. 堅持複習，你一定能成功！</p>
+    </div>
+</footer>
+
+<!-- Print Button -->
+<button class="print-button" onclick="window.print()">🖨️ 列印學習計畫</button>
+</body>
+</html></parameter>
